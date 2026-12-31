@@ -1,0 +1,20 @@
+{
+  "name": "microfert",
+  "version": "1.0.0",
+  "description": "MICROFERT — a 3D fertility-lab micro-injection game. Fictional clinical simulation, no explicit content.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "vite build --base ./",
+    "preview": "vite preview --host 0.0.0.0"
+  },
+  "dependencies": {
+    "@fontsource-variable/space-grotesk": "^6.0.2",
+    "@fontsource/ibm-plex-mono": "^6.0.2",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "vite": "^8.4.6"
+  }
+}

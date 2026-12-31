@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no" />
+    <meta name="theme-color" content="#04121a" />
+    <meta name="description" content="MICROFERT — a 3D fertility-lab micro-injection game. Select the strongest sperm, guide the injection pipette and fertilize a mature egg. Fictional clinical simulation, no explicit content." />
+    <title>MICROFERT — Fertility Lab Simulator</title>
+  </head>
+  <body>
+    <!-- Icon sprite -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+      <defs>
+        <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2.6l2.95 5.98 6.6.96-4.78 4.66 1.13 6.57L12 17.66l-5.9 3.11 1.13-6.57L2.45 9.54l6.6-.96L12 2.6z"/></symbol>
+        <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M12 7.2v5.2l3.4 2"/></symbol>
+        <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 2.9v5.4c0 4.4-2.9 7.6-7 9.7-4.1-2.1-7-5.3-7-9.7V5.9L12 3z"/><path d="M8.8 12.1l2.2 2.2 4.3-4.5"/></symbol>
+        <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9.5v5h3.6l4.6 3.8V5.7L7.6 9.5H4z"/><path d="M15.5 9.2a4 4 0 0 1 0 5.6"/><path d="M18.2 6.6a7.7 7.7 0 0 1 0 10.8"/></symbol>
+        <symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9.5v5h3.6l4.6 3.8V5.7L7.6 9.5H4z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></symbol>
+        <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8.5 5.5v13M15.5 5.5v13"/></symbol>
+        <symbol id="i-play" viewBox="0 0 24 24"><path d="M7.5 5.2l11 6.8-11 6.8V5.2z"/></symbol>
+        <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4.5 12h15M13.5 6l6 6-6 6"/></symbol>
+        <symbol id="i-syringe" viewBox="0 0 24 24"><path d="M18 2l4 4"/><path d="M17 7l3-3"/><path d="M19 9L8.7 19.3c-1 1-2.5 1-3.4 0l-.6-.6c-1-1-1-2.5 0-3.4L15 5"/><path d="M9 11l4 4"/><path d="M5 19l-3 3"/><path d="M14 4l6 6"/></symbol>
+        <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.8"/><circle cx="12" cy="12" r="2.3"/><path d="M12 1.8v3.4M12 18.8v3.4M1.8 12h3.4M18.8 12h3.4"/></symbol>
+        <symbol id="i-tap" viewBox="0 0 24 24"><path d="M9.2 11.5V5.8a1.7 1.7 0 0 1 3.4 0v4.8"/><path d="M12.6 10.4V9.2a1.6 1.6 0 0 1 3.2 0v1.9"/><path d="M15.8 11.1v-.7a1.6 1.6 0 0 1 3.2 0v4.8c0 3.2-2.3 5.5-5.6 5.5h-1.5c-2.3 0-3.8-1.1-5.1-3.2l-2.5-4c-.5-.9-.1-2 .9-2.3.8-.2 1.5.1 2 .8l1.6 2.2"/></symbol>
+        <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.8"/><path d="M7.8 12.3l2.8 2.8 5.6-5.9"/></symbol>
+        <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3.6L21.2 19.6H2.8L12 3.6z"/><path d="M12 9.6v4.6"/><circle cx="12" cy="16.8" r=".7" fill="currentColor" stroke="none"/></symbol>
+        <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.8"/><path d="M12 11v5.2"/><circle cx="12" cy="7.9" r=".8" fill="currentColor" stroke="none"/></symbol>
+        <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9.2 18h5.6M10.2 21h3.6"/><path d="M12 3a6.5 6.5 0 0 0-4 11.6c.6.5 1 1.2 1 2V17h6v-.4c0-.8.4-1.5 1-2A6.5 6.5 0 0 0 12 3z"/></symbol>
+        <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M4.5 12a7.5 7.5 0 0 1 12.8-5.3L20 9.3"/><path d="M20 4.2v5.1h-5.1"/><path d="M19.5 12a7.5 7.5 0 0 1-12.8 5.3L4 14.7"/><path d="M4 19.8v-5.1h5.1"/></symbol>
+        <symbol id="i-home" viewBox="0 0 24 24"><path d="M3.8 11.2L12 4l8.2 7.2"/><path d="M6 9.6v10.2h12V9.6"/><path d="M10 19.8v-5.6h4v5.6"/></symbol>
+        <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+        <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19.5 12h-15M10.5 6l-6 6 6 6"/></symbol>
+        <symbol id="i-mouse" viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="5"/><path d="M12 7v4"/></symbol>
+      </defs>
+    </svg>
+
+    <div id="app" data-screen="title" data-phase="idle">
+      <canvas id="scene" aria-label="3D fertility laboratory scene"></canvas>
+      <div class="scene-shade" aria-hidden="true"></div>
+
+      <div id="labels" aria-hidden="true">
+        <div class="world-label" id="label-egg" data-label="egg"><i></i><span>MATURE OOCYTE · MII</span></div>
+        <div class="world-label" id="label-needle" data-label="needle"><i></i><span>INJECTION MICROPIPETTE</span></div>
+        <div class="world-label" id="label-target" data-label="target"><i></i><span>MEMBRANE TARGET</span></div>
+        <div class="world-label is-sperm" id="label-sperm" data-label="sperm"><i></i><span id="label-sperm-text">SAMPLE</span></div>
+      </div>
+
+      <!-- Floating HUD (visible while playing) -->
+      <header id="hud" class="hud">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 40 40"><circle cx="16.5" cy="20" r="10.2" fill="none" stroke="currentColor" stroke-width="1.7" opacity=".55"/><circle cx="16.5" cy="20" r="5.6" fill="currentColor"/><path d="M23.5 20H37" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M27 20l4.6-4.6M27 20l4.6 4.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" opacity=".8"/></svg>
+          </span>
+          <span class="brand-name">MICROFERT</span>
+          <span class="brand-sub mono">ICSI WORKSTATION</span>
+        </div>
+        <div class="case-pill">
+          <span class="mono" id="hud-case-code">CASE 01 / 03</span>
+          <i></i>
+          <span id="hud-patient">Patient A · 34 y</span>
+        </div>
+        <div class="hud-right">
+          <div class="stat-chip" id="chip-time" title="Time remaining">
+            <svg class="ic"><use href="#i-clock"/></svg>
+            <div><span class="stat-label mono">TIME</span><span class="stat-value mono" id="hud-time">1:30</span></div>
+          </div>
+          <div class="stat-chip" id="chip-integrity" title="Membrane integrity">
+            <svg class="ic"><use href="#i-shield"/></svg>
+            <div><span class="stat-label mono">MEMBRANE</span><span class="stat-value mono" id="hud-integrity">100%</span></div>
+          </div>
+          <button class="icon-btn" id="btn-sound" type="button" aria-label="Mute sound" title="Sound">
+            <svg class="ic"><use id="sound-icon" href="#i-sound"/></svg>
+          </button>
+          <button class="icon-btn" id="btn-pause" type="button" aria-label="Pause procedure" title="Pause (Esc)">
+            <svg class="ic"><use href="#i-pause"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <aside id="panel" class="panel glass" aria-live="off">
+        <div class="panel-top">
+          <div class="step-row">
+            <span id="phase-step" class="eyebrow mono">STEP 1 OF 4</span>
+            <div class="step-dots" id="step-dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          </div>
+          <h2 id="phase-title">Select a sperm</h2>
+          <p id="phase-desc">Read the sample. Pick the single sperm with the strongest motility, morphology and DNA integrity.</p>
+        </div>
+        <div id="live-meter" class="live-meter">
+          <div class="meter-head"><span id="meter-label" class="mono">ALIGNMENT</span><span id="meter-value" class="mono">0%</span></div>
+          <div class="meter-track"><i id="meter-fill"></i></div>
+        </div>
+        <div id="samples" class="samples">
+          <div class="samples-head"><span class="eyebrow mono">SPERM SAMPLE</span><span class="mono samples-count" id="sample-count">4 CANDIDATES</span></div>
+          <div id="sample-list" class="sample-list" role="radiogroup" aria-label="Sperm sample candidates"></div>
+        </div>
+        <div id="selected-summary" class="selected-summary" hidden>
+          <span class="summary-dot"></span>
+          <div><span class="mono" id="summary-id">SELECTED · S-07</span><p id="summary-note">Progressive · normal oval head</p></div>
+        </div>
+        <div class="panel-tip"><svg class="ic"><use href="#i-bulb"/></svg><span id="tip-text">Choose the sample with the strongest motility, morphology and DNA integrity.</span></div>
+      </aside>
+
+      <div id="dock" class="dock glass">
+        <div class="dock-hint">
+          <span id="hint-main">Choose the strongest sperm from the sample.</span>
+          <span id="hint-kbd" class="kbd-hint"><kbd>Click</kbd> or <kbd>Space</kbd> to act <span class="dot">·</span> <kbd>WASD</kbd> to nudge</span>
+        </div>
+        <button id="action-btn" class="action-btn" type="button" data-icon="tap" aria-disabled="true">
+          <span class="action-fill" id="action-fill"></span>
+          <span class="action-icon">
+            <svg class="ic ai-tap"><use href="#i-tap"/></svg>
+            <svg class="ic ai-syringe"><use href="#i-syringe"/></svg>
+            <svg class="ic ai-target"><use href="#i-target"/></svg>
+            <svg class="ic ai-check"><use href="#i-check"/></svg>
+          </span>
+          <span class="action-label" id="action-label">Pick a sample</span>
+        </button>
+      </div>
+
+      <div id="toast" class="toast" role="status" aria-live="polite">
+        <svg class="ic"><use id="toast-icon" href="#i-info"/></svg><span id="toast-text"></span>
+      </div>
+
+      <!-- Overlays -->
+      <div id="overlays">
+        <section id="screen-title" class="screen screen-title is-active" aria-label="Title screen">
+          <div class="title-copy">
+            <div class="title-eyebrow mono"><span class="pulse-dot"></span> FERTILITY LAB SIMULATION <span class="dot">·</span> 3 CASES</div>
+            <h1>Precision, at a <span class="grad">cellular scale.</span></h1>
+            <p class="title-lead">Step into the embryology suite. Read the sample, guide the injection micropipette, and fertilize a mature egg — one careful micron at a time.</p>
+            <div class="title-actions">
+              <button id="btn-start" class="btn btn-primary btn-lg" type="button"><span>Start shift</span><svg class="ic"><use href="#i-arrow"/></svg></button>
+              <span class="title-meta mono"><svg class="ic"><use href="#i-mouse"/></svg> ~5 MIN <span class="dot">·</span> MOUSE + TOUCH</span>
+            </div>
+            <div class="title-features">
+              <div><span class="mono">01</span><b>Select</b><small>Read motility, morphology &amp; DNA.</small></div>
+              <div><span class="mono">02</span><b>Aspirate &amp; align</b><small>Steer the needle to the membrane marker.</small></div>
+              <div><span class="mono">03</span><b>Inject</b><small>Deliver one sperm into the ooplasm.</small></div>
+            </div>
+            <p class="title-disclaimer">Fictional clinical simulation <span class="dot">·</span> No explicit content <span class="dot">·</span> Not medical advice</p>
+          </div>
+        </section>
+
+        <section id="screen-briefing" class="screen screen-modal" aria-label="Case briefing">
+          <div class="modal brief-card glass-strong">
+            <div class="brief-grid">
+              <div class="brief-left">
+                <span class="eyebrow mono" id="brief-code">CASE 01 / 03</span>
+                <h2 id="brief-title">Routine ICSI</h2>
+                <p id="brief-text" class="brief-desc"></p>
+                <dl class="meta-grid">
+                  <div><dt class="mono">PATIENT</dt><dd id="brief-patient"></dd></div>
+                  <div><dt class="mono">OOCYTE</dt><dd id="brief-egg"></dd></div>
+                  <div><dt class="mono">TARGET</dt><dd id="brief-target"></dd></div>
+                  <div><dt class="mono">TIME WINDOW</dt><dd id="brief-time"></dd></div>
+                </dl>
+                <div class="difficulty"><span class="mono">DIFFICULTY</span><div id="brief-diff" class="diff-pips"><i></i><i></i><i></i></div><b id="brief-diff-label">Routine</b></div>
+              </div>
+              <div class="brief-right">
+                <span class="eyebrow mono">PROCEDURE BRIEF</span>
+                <ol class="brief-steps">
+                  <li><span class="mono">01</span><div><b>Select</b><p>Choose the most viable sperm from four candidates.</p></div></li>
+                  <li><span class="mono">02</span><div><b>Aspirate</b><p>Steer the pipette tip onto the chosen sperm and draw it into the needle.</p></div></li>
+                  <li><span class="mono">03</span><div><b>Align</b><p>Move to the pulsing membrane marker — the reticle brightens as you align.</p></div></li>
+                  <li><span class="mono">04</span><div><b>Inject</b><p>Trigger injection and hold steady while the sperm is delivered.</p></div></li>
+                </ol>
+              </div>
+            </div>
+            <div class="brief-note"><svg class="ic"><use href="#i-bulb"/></svg><span id="brief-tip"></span></div>
+            <div class="modal-actions">
+              <button id="btn-begin" class="btn btn-primary" type="button"><span>Begin procedure</span><svg class="ic"><use href="#i-arrow"/></svg></button>
+              <button id="btn-brief-title" class="btn btn-ghost" type="button"><svg class="ic"><use href="#i-arrow-left"/></svg><span>Back to title</span></button>
+            </div>
+          </div>
+        </section>
+
+        <section id="screen-result" class="screen screen-modal" aria-label="Case result">
+          <div class="modal result-card glass-strong" id="result-card">
+            <div class="result-head">
+              <div class="result-badge" id="result-badge"><svg class="ic rb-pass"><use href="#i-check"/></svg><svg class="ic rb-fail"><use href="#i-alert"/></svg></div>
+              <div class="result-heading">
+                <span class="eyebrow mono" id="result-eyebrow">CASE 01 · COMPLETE</span>
+                <h2 id="result-title">Fertilization confirmed</h2>
+                <p id="result-sub"></p>
+              </div>
+            </div>
+            <div class="result-body">
+              <div class="score-block">
+                <div class="score-ring" id="score-ring">
+                  <svg viewBox="0 0 120 120" aria-hidden="true">
+                    <circle class="ring-bg" cx="60" cy="60" r="52"/>
+                    <circle class="ring-fg" id="score-arc" cx="60" cy="60" r="52"/>
+                  </svg>
+                  <div class="score-num"><strong id="result-score">0</strong><span class="mono">/ 100</span></div>
+                </div>
+                <div class="stars" id="result-stars" aria-label="Star rating">
+                  <svg class="star"><use href="#i-star"/></svg><svg class="star"><use href="#i-star"/></svg><svg class="star"><use href="#i-star"/></svg>
+                </div>
+                <span class="result-status mono" id="result-status">PASSED</span>
+              </div>
+              <div class="breakdown">
+                <div class="break-row">
+                  <div class="break-head"><span>Sample viability</span><span class="mono"><b id="bd-quality-val">0</b> / 70</span></div>
+                  <div class="meter-track"><i id="bd-quality"></i></div>
+                  <small id="bd-quality-note"></small>
+                </div>
+                <div class="break-row">
+                  <div class="break-head"><span>Membrane integrity</span><span class="mono"><b id="bd-integrity-val">0</b> / 18</span></div>
+                  <div class="meter-track"><i id="bd-integrity"></i></div>
+                  <small id="bd-integrity-note"></small>
+                </div>
+                <div class="break-row">
+                  <div class="break-head"><span>Injection precision</span><span class="mono"><b id="bd-precision-val">0</b> / 12</span></div>
+                  <div class="meter-track"><i id="bd-precision"></i></div>
+                  <small id="bd-precision-note"></small>
+                </div>
+              </div>
+            </div>
+            <div class="result-stats">
+              <div><span class="mono">TIME USED</span><b id="result-time">0.0s</b></div>
+              <div><span class="mono">SAMPLE</span><b id="result-sample">—</b></div>
+              <div><span class="mono">MEMBRANE TAPS</span><b id="result-bumps">0</b></div>
+              <div><span class="mono">ALIGNMENT</span><b id="result-precision">0%</b></div>
+            </div>
+            <div class="result-tip"><svg class="ic"><use href="#i-bulb"/></svg><span id="result-tip-text"></span></div>
+            <div class="modal-actions">
+              <button id="btn-result-primary" class="btn btn-primary" type="button"><span id="result-primary-label">Next case</span><svg class="ic"><use href="#i-arrow"/></svg></button>
+              <button id="btn-result-secondary" class="btn btn-ghost" type="button"><span id="result-secondary-label">Replay case</span></button>
+            </div>
+          </div>
+        </section>
+
+        <section id="screen-report" class="screen screen-modal" aria-label="Shift report">
+          <div class="modal report-card glass-strong">
+            <span class="eyebrow mono">SHIFT COMPLETE</span>
+            <h2>Shift report</h2>
+            <p id="report-lead" class="report-lead"></p>
+            <div class="report-total">
+              <div class="report-score"><strong id="report-score">0</strong><span class="mono">/ 300</span></div>
+              <div class="report-meta">
+                <div class="stars" id="report-stars" aria-label="Total stars">
+                  <svg class="star"><use href="#i-star"/></svg><svg class="star"><use href="#i-star"/></svg><svg class="star"><use href="#i-star"/></svg>
+                  <svg class="star"><use href="#i-star"/></svg><svg class="star"><use href="#i-star"/></svg><svg class="star"><use href="#i-star"/></svg>
+                  <svg class="star"><use href="#i-star"/></svg><svg class="star"><use href="#i-star"/></svg><svg class="star"><use href="#i-star"/></svg>
+                </div>
+                <div class="report-rank"><span class="mono">ATTENDING REVIEW</span><b id="report-rank"></b></div>
+              </div>
+            </div>
+            <div id="report-rows" class="report-rows"></div>
+            <div class="modal-actions">
+              <button id="btn-report-again" class="btn btn-primary" type="button"><svg class="ic"><use href="#i-refresh"/></svg><span>Start new shift</span></button>
+              <button id="btn-report-title" class="btn btn-ghost" type="button"><svg class="ic"><use href="#i-home"/></svg><span>Back to title</span></button>
+            </div>
+          </div>
+        </section>
+
+        <section id="screen-pause" class="screen screen-modal" aria-label="Paused">
+          <div class="modal pause-card glass-strong">
+            <div class="pause-icon"><svg class="ic"><use href="#i-pause"/></svg></div>
+            <span class="eyebrow mono">PROCEDURE PAUSED</span>
+            <h2>Take a steady breath.</h2>
+            <p>The timer is frozen. Your sample and needle position are right where you left them.</p>
+            <div class="modal-actions modal-actions-stack">
+              <button id="btn-resume" class="btn btn-primary" type="button"><svg class="ic"><use href="#i-play"/></svg><span>Resume procedure</span></button>
+              <button id="btn-restart-pause" class="btn btn-ghost" type="button"><svg class="ic"><use href="#i-refresh"/></svg><span>Restart case</span></button>
+              <button id="btn-quit-pause" class="btn btn-ghost" type="button"><svg class="ic"><use href="#i-home"/></svg><span>Quit to title</span></button>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div id="boot" class="boot">
+        <div class="boot-inner">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 40 40"><circle cx="16.5" cy="20" r="10.2" fill="none" stroke="currentColor" stroke-width="1.7" opacity=".55"/><circle cx="16.5" cy="20" r="5.6" fill="currentColor"/><path d="M23.5 20H37" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M27 20l4.6-4.6M27 20l4.6 4.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" opacity=".8"/></svg>
+          </span>
+          <strong>MICROFERT</strong>
+          <span class="mono" id="boot-text">CALIBRATING MICROSCOPE…</span>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
